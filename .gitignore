@@ -10,3 +10,8 @@ Thumbs.db
 # Local production snapshot and backend worktree (separate branch)
 /middleware/
 /service-app/
+
+# Generated frontend dependencies and release directory
+/node_modules/
+/vendor/
+/_site/

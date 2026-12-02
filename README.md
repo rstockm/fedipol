@@ -171,16 +171,25 @@ curl -fsS https://fedipol.wolkenbar.de/fedipol_data.json -o fedipol_data.json
 
 ### Statisches Frontend (`main`)
 
-Kein Build-Schritt erforderlich. Aus einem lokalen Checkout:
+Mit Node.js 22 und npm aus einem lokalen Checkout:
 
 ```sh
+npm ci --ignore-scripts
+npm run build:assets
+npm test
 python3 -m http.server 8000
-node --test tests/*.test.cjs
 ```
 
 Die Seite liegt dann unter `http://localhost:8000`. Daten werden vom Service
 geladen; für lokale Browserzugriffe muss dessen CORS-Freigabe die lokale Origin
 erlauben. Ohne diese Freigabe ist ein lokal gestarteter Service die Alternative.
+
+Der GitHub-Pages-Build liefert Bootstrap, Bootstrap Icons und SortableJS unter
+derselben Adresse wie die Seite aus. `package-lock.json` hält die getesteten
+Versionen fest; Dependabot schlägt Updates zur Prüfung vor. Das Build-Artefakt
+enthält die Lizenztexte und die validierte CycloneDX-Stückliste
+(`vendor/frontend.cdx.json`) für Browser-Bibliotheken einschließlich Popper
+sowie die lokale Schrift Inter Tight.
 
 ### Service-App und ETL (`service-app`)
 
