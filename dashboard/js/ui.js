@@ -113,17 +113,17 @@ function renderStats(accounts) {
 function getPlatformIcon(url) {
     const urlLower = url.toLowerCase();
     if (urlLower.includes('peertube')) {
-        return '<i class="fa-solid fa-video" title="PeerTube"></i>';
+        return '<i class="bi bi-camera-video-fill" title="PeerTube"></i>';
     } else if (urlLower.includes('pixelfed')) {
-        return '<i class="fa-solid fa-camera" title="Pixelfed"></i>';
+        return '<i class="bi bi-camera-fill" title="Pixelfed"></i>';
     } else if (urlLower.includes('lemmy')) {
-        return '<i class="fa-solid fa-comments" title="Lemmy"></i>';
+        return '<i class="bi bi-chat-dots-fill" title="Lemmy"></i>';
     } else if (urlLower.includes('pleroma')) {
-        return '<i class="fa-solid fa-comment-dots" title="Pleroma"></i>';
+        return '<i class="bi bi-chat-left-dots-fill" title="Pleroma"></i>';
     } else if (urlLower.includes('misskey')) {
-        return '<i class="fa-solid fa-comment-alt" title="Misskey"></i>';
+        return '<i class="bi bi-chat-square-fill" title="Misskey"></i>';
     } else {
-        return '<i class="fa-brands fa-mastodon" title="Mastodon"></i>';
+        return '<i class="bi bi-mastodon" title="Mastodon"></i>';
     }
 }
 
@@ -293,11 +293,11 @@ function renderAccountRow(account) {
                 <div class="d-flex flex-column align-items-center gap-1">
                     <div>
                         ${isInactive ? 
-                            '<i class="fa-solid fa-moon text-muted" title="Inaktiv"></i>' : 
-                            '<i class="fa-brands fa-mastodon" title="Mastodon"></i>'}
+                            '<i class="bi bi-moon-fill text-muted" title="Inaktiv"></i>' :
+                            '<i class="bi bi-mastodon" title="Mastodon"></i>'}
                     </div>
                     ${isAccountBot ? 
-                        '<div><i class="fa-solid fa-robot text-muted" title="Bot"></i></div>' : 
+                        '<div><i class="bi bi-robot text-muted" title="Bot"></i></div>' :
                         ''}
                 </div>
             </td>
@@ -326,12 +326,12 @@ function renderAccountRow(account) {
             <td class="account-actions-cell">
                 <div class="account-actions">
                     ${fediWingsUrl ? `<a class="account-action fediwings-link" href="${fediWingsUrl.replaceAll('&', '&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="Reichweite in FediWings analysieren (neuer Tab)" title="Reichweite in FediWings analysieren · neuer Tab">
-                        <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                        <i class="bi bi-bar-chart-fill" aria-hidden="true"></i>
                         <span class="action-label-desktop">Analyse</span><span class="action-label-mobile">In FediWings analysieren</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square action-external" aria-hidden="true"></i>
+                        <i class="bi bi-box-arrow-up-right action-external" aria-hidden="true"></i>
                     </a>` : ''}
                     ${followAccountUrl ? `<button type="button" class="account-action follow-action" data-follow-url="${followAccountUrl.replaceAll('&', '&amp;')}" aria-label="Auf deiner Mastodon-Instanz folgen" title="Auf deiner Mastodon-Instanz folgen">
-                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        <i class="bi bi-person-plus-fill" aria-hidden="true"></i>
                         <span class="action-label-desktop">Folgen</span><span class="action-label-mobile">Folgen</span>
                     </button>` : ''}
                 </div>
@@ -504,11 +504,11 @@ function updateRow(account, data) {
         <div class="d-flex flex-column align-items-center gap-1">
             <div>
                 ${isInactive ? 
-                    '<i class="fa-solid fa-moon text-muted" title="Inaktiv"></i>' : 
-                    '<i class="fa-brands fa-mastodon" title="Mastodon"></i>'}
+                    '<i class="bi bi-moon-fill text-muted" title="Inaktiv"></i>' :
+                    '<i class="bi bi-mastodon" title="Mastodon"></i>'}
             </div>
             ${isAccountBot ? 
-                '<div><i class="fa-solid fa-robot text-muted" title="Bot"></i></div>' : 
+                '<div><i class="bi bi-robot text-muted" title="Bot"></i></div>' :
                 ''}
         </div>
     `;

@@ -530,8 +530,8 @@
             button.classList.toggle('is-pending', uiState.pending && !state);
             button.disabled = Boolean(uiState.pending || uiState.authPending || checkingFollowing || state || own);
             var icon = button.querySelector('i');
-            if (icon) icon.className = 'fa-solid ' + (state === 'following' ? 'fa-user-check'
-                : state === 'requested' ? 'fa-clock' : 'fa-user-plus');
+            if (icon) icon.className = 'bi ' + (state === 'following' ? 'bi-person-check-fill'
+                : state === 'requested' ? 'bi-clock' : 'bi-person-plus-fill');
         });
     }
 

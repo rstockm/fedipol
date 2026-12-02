@@ -1,5 +1,7 @@
 # Python
 .venv/
+/node_modules/
+/dashboard/vendor/
 __pycache__/
 *.pyc
 .pytest_cache/

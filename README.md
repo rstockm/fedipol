@@ -53,7 +53,9 @@ Dockerfile, CloudronManifest.json, Makefile, uv.lock
 ## Entwicklung
 
 ```sh
-make check      # Lint (ruff) + Tests (pytest) - 55 Tests
+npm ci --ignore-scripts
+npm run build:assets -- dashboard
+make check      # Lint (ruff) + Tests (pytest)
 make migrate    # SQLite-Betriebsdatenbank anlegen
 make etl-smoke  # ETL mit 25 Accounts (echte Quellen)
 make etl        # vollständiger ETL-Lauf
@@ -91,11 +93,21 @@ Das Manifest deklariert `localstorage` mit SQLite-Pfad und den Scheduler-Job
 `nightly_etl` (03:00 UTC). Der ETL braucht keine Secrets; die Mastodon-APIs und
 Wikidata sind öffentlich.
 
+Der Container-Build übernimmt die per npm-Lockfile fixierten Browser-Assets
+und die zugehörigen Lizenztexte. Im laufenden Dashboard werden Bootstrap,
+Bootstrap Icons, Popper und SortableJS von `fedipol.wolkenbar.de` geladen.
+Dependabot schlägt Updates zur Prüfung vor. Im Image liegen unter `/app/sbom/`
+zwei validierte CycloneDX-Stücklisten: `frontend.cdx.json` für das Frontend
+und `image.cdx.json` für Python- und Systempakete des Cloudron-Images.
+Build-Werkzeuge werden nicht mit ausgeliefert. Bei einem Release
+`--build-arg RELEASE_COMMIT="$(git rev-parse HEAD)"` mitgeben, um das Image
+seinem Quellstand zuzuordnen.
+
 ### Dashboard auf GitHub Pages
 
 Haupt-Traffic läuft über die etablierte URL https://rstockm.github.io/fedipol/
-(Pages-Source: Branch `main`, Root). Veroeffentlicht wird der Stand von
-`dashboard/`; `js/ui.js` lädt den Export dort direkt aus der Cloudron-App
+(Pages-Source: GitHub Actions auf Branch `main`). Der Workflow baut die
+Frontend-Kopie aus `main`; `js/ui.js` lädt den Export direkt aus der Cloudron-App
 (`FEDIPOL_CORS_ORIGINS` spiegelt die Pages-Origin in CORS-Headern,
 `fedipol.ops.middleware.PublicCorsMiddleware`). Auf der App-Domain selbst
 bleibt alles beim selben Origin.

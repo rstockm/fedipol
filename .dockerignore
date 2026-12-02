@@ -1,4 +1,7 @@
 .venv/
+.git
+node_modules/
+dashboard/vendor/
 var/
 tests/.test-data/
 __pycache__/

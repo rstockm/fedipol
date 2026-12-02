@@ -20,7 +20,7 @@ REPO = "rstockm/fedipol"
 BRANCH = "service-app"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-EXCLUDE_DIRS = {".venv", "var", ".git", ".pytest_cache", ".ruff_cache", ".specstory", ".idea", ".vscode"}
+EXCLUDE_DIRS = {".venv", "var", ".git", ".pytest_cache", ".ruff_cache", ".specstory", ".idea", ".vscode", "node_modules"}
 EXCLUDE_NAMES = {".DS_Store", ".cursorindexingignore"}
 EXCLUDE_SUFFIX = {".pyc"}
 # ci.yml: Pushen erfordert Token mit workflow-Scope (einmalig gh auth refresh -s workflow)
@@ -75,7 +75,7 @@ def main() -> int:
             continue
         if path.name in EXCLUDE_NAMES or path.suffix in EXCLUDE_SUFFIX:
             continue
-        if rel in EXCLUDE_PATHS:
+        if rel in EXCLUDE_PATHS or rel.startswith("dashboard/vendor/"):
             continue
         blob = api("POST", f"repos/{REPO}/git/blobs",
                    {"content": base64.b64encode(path.read_bytes()).decode(), "encoding": "base64"})

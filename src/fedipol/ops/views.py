@@ -10,7 +10,9 @@ from django.views.decorators.http import require_GET
 from fedipol.etl.paths import resolve_data_dir
 from fedipol.ops.models import ActiveGeneration
 
-DASHBOARD_ALLOWED_SUFFIXES = {".html", ".css", ".js", ".png", ".svg", ".ico", ".woff2", ".webmanifest"}
+DASHBOARD_ALLOWED_SUFFIXES = {
+    ".html", ".css", ".js", ".png", ".svg", ".ico", ".woff", ".woff2", ".webmanifest",
+}
 
 
 def _active_export_dir() -> pathlib.Path | None:
@@ -30,7 +32,10 @@ def _dashboard_file(relpath: str) -> pathlib.Path:
     candidate = (base / relpath).resolve()
     if base != candidate and base not in candidate.parents:
         raise Http404
-    if candidate.suffix.lower() not in DASHBOARD_ALLOWED_SUFFIXES:
+    rel = candidate.relative_to(base)
+    is_vendor_extra = rel.parts[:1] == ("vendor",) and rel.suffix in {".map", ".txt"}
+    is_font_license = rel.as_posix() == "css/fonts/OFL.txt"
+    if rel.suffix.lower() not in DASHBOARD_ALLOWED_SUFFIXES and not (is_vendor_extra or is_font_license):
         raise Http404
     if not candidate.is_file():
         raise Http404
