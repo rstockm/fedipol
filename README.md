@@ -12,7 +12,14 @@ Aktivitätsanzeigen. Eine serverseitige Datenpipeline aktualisiert die Daten tä
 
 ![Fedipol-Dashboard mit Parteiverteilung, kumuliertem Account-Zeitverlauf und Beitritts-Timeline](docs/screenshots/dashboard-overview.jpg)
 
-*Live-Aufnahme vom 5. November 2026. Die Zahlen ändern sich mit den Datenläufen.*
+*Live-Aufnahmen vom 2. Dezember 2026. Die Zahlen ändern sich mit den Datenläufen.*
+
+<details>
+<summary>Screenshot: Mobilansicht</summary>
+
+![Fedipol auf kleinem Bildschirm mit Parteienverteilung und Beginn des Zeitverlaufs](docs/screenshots/dashboard-mobile.png)
+
+</details>
 
 ## Was das Dashboard bietet
 

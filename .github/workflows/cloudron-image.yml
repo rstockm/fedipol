@@ -1,0 +1,30 @@
+name: Cloudron image
+
+on:
+  pull_request:
+    branches: [service-app]
+  push:
+    branches: [service-app]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/service-app'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Build Cloudron image and validate both SBOMs
+        run: docker build --build-arg "RELEASE_COMMIT=$GITHUB_SHA" --tag fedipol:ci .
+      - name: Extract SBOMs
+        run: |
+          mkdir sbom
+          container=$(docker create fedipol:ci)
+          docker cp "$container:/app/sbom/." sbom/
+          docker rm "$container"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: cloudron-sbom-${{ github.sha }}
+          path: sbom/
