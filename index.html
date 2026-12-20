@@ -244,6 +244,8 @@
     trackingUrl.searchParams.delete(key);
   });
   _paq.push(['setCustomUrl', trackingUrl.href]);
+  // Reichweitenmessung ohne Cookies (kein Einwilligungsbanner nötig)
+  _paq.push(['disableCookies']);
   /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
@@ -480,6 +482,8 @@
         (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank">CC BY-SA 4.0</a>)
         | von <a href="https://chaos.social/@rstockm" target="_blank">Ralf Stockmann</a>
         | <a href="https://github.com/rstockm/fedipol" target="_blank"><i class="bi bi-github"></i> GitHub</a>
+        | <a href="https://rstockm.github.io/impressum/">Impressum</a>
+        | <a href="https://rstockm.github.io/impressum/#datenschutz">Datenschutz</a>
     </footer>
 </body>
 </html> 
