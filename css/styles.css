@@ -144,6 +144,8 @@
 /* Add padding to main content to prevent it from appearing under the sticky header */
 .main-content {
     padding-top: 1rem;
+    /* Platz für den fixierten Footer, auch wenn er zweizeilig umbricht */
+    padding-bottom: 4.5rem;
 }
 
 /* Active button state */
